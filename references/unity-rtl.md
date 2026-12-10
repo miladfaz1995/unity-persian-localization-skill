@@ -13,6 +13,9 @@
 - Identify the game's existing font and material/shader behavior. A dynamic TMP font asset or a prebuilt atlas can be appropriate depending on the Unity/TMP version and platform; verify API availability and asset compatibility rather than assuming runtime creation works.
 - RTLTMPro is one possible third-party solution for TextMesh Pro, not a universal Unity patch. Obtain it from its maintainer, inspect its license and compatibility, and adapt its public APIs to the installed version. Do not include its code or bundled fonts in this skill.
 - Text reveal effects, line wrapping, rich-text markup and bidirectional runs may interact with shaping. Test them in the running game; a string that looks correct in isolation may fail in dialogue.
+- Protect controller icon tags during text shaping, then restore them unchanged before the renderer parses them. Check the actual game's tag syntax and test multiple controller and keyboard bindings; icon rendering may depend on a separate sprite asset.
+- If a shaped paragraph is reversed before automatic wrapping, its visual lines can appear in reverse vertical order. Test line order and character reveal separately: correcting final line placement alone may still reveal the end of the sentence first. Preserve the mapping needed for pauses, animations and mixed-direction runs; test those behaviors in game.
+- Missing-glyph boxes can be specific to one UI path. Trace where item descriptions, names and dialogue receive their fonts and text, and check whether game logic resets the font or bypasses the localization hook when input mode changes. Avoid assuming that a successful dialogue test covers every screen.
 
 ## Practical sample
 
